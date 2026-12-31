@@ -4,6 +4,11 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+body {
+  color: #18181b;
+  -webkit-font-smoothing: antialiased;
+}
+
 .animated-show {
   animation-duration: 1.5s;
   animation-name: animate-fade;
@@ -12,7 +17,6 @@
 }
 
 @keyframes animate-fade {
-
   0% {
     opacity: 0;
   }
@@ -24,11 +28,17 @@
 
 /* The heading is a drawing with soft corners (title.svg) used as a mask over the gradient, the text itself stays in the page. */
 .title {
+  position: relative;
   width: min(100%, calc(var(--w) * 0.003034em));
   aspect-ratio: var(--w) / var(--h);
   margin: 0.14em 0 0.24em;
-  overflow: hidden;
   font-size: min(12.4vw, 4.5rem);
+}
+.title > * {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 1em;
   line-height: 1.08;
   font-weight: 700;
   white-space: nowrap;
@@ -38,6 +48,45 @@
   mask: var(--title) 0 0/100% 100% no-repeat;
   animation: drift 6s ease-in-out infinite alternate;
 }
+/* three slices take over while the heading slips, title.js */
+.title i {
+  visibility: hidden;
+}
+.slip {
+  filter: drop-shadow(calc(var(--split) * -1) 0 #00e5ff)
+    drop-shadow(var(--split) 0 #ff4d55);
+}
+.slip h1 {
+  opacity: 0;
+}
+.slip i {
+  visibility: visible;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  font-size: 1.0625rem;
+  color: #52525b;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+  transition: 0.2s;
+}
+.more:hover {
+  color: #18181b;
+  text-decoration-color: currentColor;
+}
+.more span {
+  display: inline-block;
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.more:hover span {
+  translate: 4px;
+}
+.quiet {
+  background: radial-gradient(closest-side, #fff 55%, transparent);
+}
 
 @keyframes drift {
   to {
@@ -46,7 +95,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title {
+  .title > * {
     animation: none;
   }
 }

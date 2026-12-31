@@ -29,6 +29,8 @@ Everything you need to change is in `my/config.json`:
 
 The heading is a drawing, `my/title.svg`, it is what gives the letters their soft corners. Replace it together with `title`.
 
+`my/share.jpg` is the picture shown when somebody shares the link, 1200 x 630 px.
+
 ## Commands
 
 | Command            | Action                                              |

@@ -22,18 +22,24 @@ import Footer from "../components/Footer.astro";
     {config.githubRepository && <GithubCorner url={config.githubRepository} />}
     <section class="w-full px-6 min-[761px]:w-auto min-[761px]:min-w-[41.5rem] min-[761px]:px-0">
       <TextScrolling />
-      <h1
+      <div
         class="title cursor-default"
         style={`--w:${heading.width};--h:${heading.height};--title:url("${heading.src}")`}
       >
-        {config.title}
-      </h1>
+        <h1>{config.title}</h1>
+        {[0, 1, 2].map(() => <i aria-hidden="true" />)}
+      </div>
       <TypedLine lines={config.lines} />
-      <a href={config.linkUrl} class="z-50 block hover:underline"
+      <a href={config.linkUrl} class="more"
         >{config.linkLabel} <span>&rarr;</span>
       </a>
     </section>
     {config.githubRepository && <Footer url={config.githubRepository} city={config.city} />}
   </main>
   <Particles />
+  <script src="../title.js"></script>
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setTimeout(() => document.dispatchEvent(new Event("glitch")), 2200);
+  </script>
 </Layout>
