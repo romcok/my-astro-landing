@@ -1,6 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
 
 .animated-show {
   animation-duration: 1.5s;
@@ -20,54 +22,31 @@
   }
 }
 
-.animated-gradient-short {
-  animation: animatedGradientShort 5s infinite ease;
-  animation-fill-mode: both;
-  animation-direction: alternate;
-  background-clip: text;
+/* The heading is a drawing with soft corners (title.svg) used as a mask over the gradient, the text itself stays in the page. */
+.title {
+  width: min(100%, calc(var(--w) * 0.003034em));
+  aspect-ratio: var(--w) / var(--h);
+  margin: 0.14em 0 0.24em;
+  overflow: hidden;
+  font-size: min(12.4vw, 4.5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  white-space: nowrap;
   color: transparent;
+  background: linear-gradient(90deg, #3b82f6, #a855f7 50%, #6366f1);
+  background-size: 160% 100%;
+  mask: var(--title) 0 0/100% 100% no-repeat;
+  animation: drift 6s ease-in-out infinite alternate;
 }
 
-@keyframes animatedGradientShort {
-
-  0%,
-  100% {
-    background-size: 100%;
-  }
-
-  50% {
-    background-size: 40%;
+@keyframes drift {
+  to {
+    background-position: 100% 0;
   }
 }
 
-.animated-gradient {
-  animation: animatedGradient 2s infinite ease;
-  animation-fill-mode: both;
-  animation-direction: alternate;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes animatedGradient {
-
-  0%,
-  100% {
-    background-size: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    animation: none;
   }
-
-  50% {
-    background-size: 250%;
-  }
-}
-
-.gradient-text-short {
-  @apply text-transparent bg-clip-text;
-  @apply bg-gradient-to-r;
-  @apply from-blue-500 via-purple-500 to-indigo-500;
-}
-
-.gradient-text {
-  @apply text-transparent bg-clip-text;
-  @apply bg-gradient-to-r;
-  @apply from-blue-500 to-indigo-500 via-purple-500;
 }

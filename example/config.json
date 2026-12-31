@@ -1,0 +1,14 @@
+{
+  "site": "https://example.com",
+  "title": "Here is John",
+  "lines": [
+    "I am building a treehouse.",
+    "I am building a paper plane.",
+    "I am building something new."
+  ],
+  "linkLabel": "Want to know more?",
+  "linkUrl": "https://example.com/resume",
+  "city": "Springfield",
+  "githubRepository": "https://github.com/romcok/my-astro-landing",
+  "cloudflareToken": ""
+}

@@ -1,0 +1,103 @@
+---
+/* One line that folds back to the words all sentences share and unfolds the next one. */
+export interface Props {
+  lines: string[];
+}
+const { lines } = Astro.props;
+---
+
+<p class="sr-only">{lines.join(" ")}</p>
+<div
+  class="typed mt-3 mb-1 flex cursor-default text-3xl font-semibold tracking-tight whitespace-nowrap"
+  data-lines={JSON.stringify(lines)}
+  aria-hidden="true"
+>
+  <span class="fold block overflow-hidden"
+    ><span class="inline-block">{lines[0]}</span></span
+  ><span class="cursor"></span>
+</div>
+
+<style>
+  .cursor {
+    width: 2px;
+    margin: 0.2em 0 0.2em 3px;
+    background: #f97316;
+    animation: blink 1.6s steps(2, jump-none) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .typed {
+      margin-block: 0.5rem;
+      font-size: clamp(0.9375rem, 4.4vw, 1.875rem);
+      line-height: 1.5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  document.querySelectorAll<HTMLElement>(".typed").forEach(async (box) => {
+    const fold = box.querySelector<HTMLElement>(".fold")!;
+    const text = fold.firstElementChild as HTMLElement;
+    const lines: string[] = JSON.parse(box.dataset.lines!);
+
+    const measure = (line: string) => {
+      const before = text.textContent;
+      text.textContent = line;
+      const { width } = text.getBoundingClientRect();
+      text.textContent = before;
+      return width;
+    };
+    const foldTo = (width: number, duration: number, easing: string) =>
+      fold.animate(
+        [
+          { width: `${fold.getBoundingClientRect().width}px` },
+          { width: `${width}px` },
+        ],
+        { duration, easing, fill: "forwards" },
+      ).finished;
+
+    // with reduced motion the sentences only change, nothing folds
+    if (still) {
+      for (let i = 1; lines.length > 1; i = (i + 1) % lines.length) {
+        await wait(5000);
+        text.textContent = lines[i];
+      }
+      return;
+    }
+
+    await document.fonts.ready;
+    let shared = 0;
+    while (
+      shared < lines[0].length &&
+      lines.every((line) => line[shared] === lines[0][shared])
+    )
+      shared++;
+
+    fold.style.width = "0";
+    await wait(500);
+    for (let i = 0; ; i = (i + 1) % lines.length) {
+      text.textContent = lines[i];
+      await foldTo(Math.ceil(measure(lines[i])) + 1, 1000, "ease");
+      if (lines.length < 2) break;
+      await wait(3400);
+      await foldTo(
+        measure(lines[0].slice(0, shared)),
+        550,
+        "cubic-bezier(.6,0,.2,1)",
+      );
+      await wait(250);
+    }
+  });
+</script>
